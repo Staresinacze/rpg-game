@@ -14,3 +14,8 @@ Jednoduchá multiplayer RPG hra v prohlížeči pomocí PeerJS (WebRTC).
 - Jde o prototyp bez účtů a databáze.
 - Hostitel musí mít otevřenou stránku po celou dobu hry.
 - Pro lokální test spusť `python3 -m http.server 8000` a otevři `http://localhost:8000`.
+
+## Single-player RPG
+
+Samostatná single-player hra s vlastními stvořeními (inspirace Pokémonem, bez oficiálních postav) je v `/single/`.
+Po nasazení webu ji otevři na `/single/`.

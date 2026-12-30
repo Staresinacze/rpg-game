@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PULS RPG — single-player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>PULS RPG</h1>
+    <p class="subtitle">Single-player dobrodružství s vlastními stvořeními</p>
+
+    <section id="startScreen" class="card">
+      <input id="playerNameInput" placeholder="Tvoje jméno" maxlength="20">
+      <button id="newGameBtn">Nová hra</button>
+      <button id="continueBtn" class="hidden">Pokračovat</button>
+    </section>
+
+    <section id="starterScreen" class="hidden">
+      <h2>Vyber svého partnera</h2>
+      <div id="starterList" class="grid"></div>
+    </section>
+
+    <section id="adventureScreen" class="hidden">
+      <div class="card">
+        <h2 id="playerName"></h2>
+        <p id="stats" class="small"></p>
+        <p id="adventureStatus" class="small"></p>
+        <div id="party"></div>
+        <button id="exploreBtn">Hledat divoké stvoření</button>
+        <button id="restBtn">Odpočinout</button>
+        <button id="saveBtn">Uložit hru</button>
+      </div>
+    </section>
+
+    <section id="battleScreen" class="hidden">
+      <div class="card">
+        <h2>Divoké stvoření</h2>
+        <div id="wildCreature"></div>
+      </div>
+      <div class="card">
+        <h2>Tvoje stvoření</h2>
+        <div id="activeCreature"></div>
+      </div>
+      <div class="card">
+        <div id="battleActions"></div>
+        <ul id="battleLog"></ul>
+      </div>
+    </section>
+
+    <section id="gameOverScreen" class="card hidden">
+      <h2>Prohra</h2>
+      <p>Všechna tvá stvoření jsou mimo hru.</p>
+      <button id="restartBtn">Začít znovu</button>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
