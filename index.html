@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PULS RPG — online prototyp</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body>
+  <main class="container">
+    <h1>PULS RPG</h1>
+    <p class="subtitle">Malý online prototyp pro několik hráčů</p>
+
+    <section id="lobby">
+      <div class="card">
+        <h2>Vytvoř hru</h2>
+        <input id="hostName" placeholder="Tvoje jméno" maxlength="20">
+        <button id="createBtn">Vytvoř hru</button>
+      </div>
+      <div class="card">
+        <h2>Připoj se</h2>
+        <input id="joinName" placeholder="Tvoje jméno" maxlength="20">
+        <input id="roomCode" placeholder="Kód místnosti" maxlength="10">
+        <button id="joinBtn">Připoj se</button>
+      </div>
+      <p id="lobbyStatus" class="status"></p>
+    </section>
+
+    <section id="room" class="hidden">
+      <div class="card">
+        <h2>Místnost: <span id="roomCodeLabel"></span></h2>
+        <p id="roomInfo" class="status"></p>
+        <button id="copyLinkBtn">Zkopírovat odkaz pro ostatní</button>
+        <button id="startBtn" class="hidden">Spustit hru</button>
+      </div>
+    </section>
+
+    <section id="game" class="hidden">
+      <div class="card">
+        <h2>Stav hry</h2>
+        <div id="players"></div>
+        <div id="monsters"></div>
+        <div id="actions"></div>
+        <p id="gameStatus" class="status"></p>
+      </div>
+      <div class="card">
+        <h2>Log</h2>
+        <ul id="log"></ul>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
