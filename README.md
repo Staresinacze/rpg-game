@@ -1,21 +1,20 @@
-# PULS RPG — online prototyp
+# YouTube na pozadí
 
-Jednoduchá multiplayer RPG hra v prohlížeči pomocí PeerJS (WebRTC).
+Jednoduchá statická webová stránka s YouTube přehrávačem pro iPhone a iPad.
 
 ## Spuštění
 
 1. Nasaď statickou stránku na GitHub Pages nebo Vercel.
-2. Otevři stránku a vytvoř hru.
-3. Pošli ostatním odkaz s room kódem.
-4. Hostitel spustí hru tlačítkem **Spustit hru**.
+2. Otevři stránku a zadej odkaz na YouTube video.
+3. Klikni na **Načíst a přehrát**.
+4. Pro lokální test spusť `python3 -m http.server 8000` a otevři `http://localhost:8000`.
 
-## Poznámky
+## Přehrávání na pozadí
 
-- Jde o prototyp bez účtů a databáze.
-- Hostitel musí mít otevřenou stránku po celou dobu hry.
-- Pro lokální test spusť `python3 -m http.server 8000` a otevři `http://localhost:8000`.
+Stránka používá oficiální YouTube IFrame Player API a Media Session API. Na iPhone a iPadu závisí přehrávání na pozadí na nastavení YouTube a iOS. Bez YouTube Premium nemusí přehrávání po přepnutí aplikace nebo zamčení obrazovky fungovat. Tato stránka nemůže omezení YouTube obejít.
 
-## Single-player RPG
+## Soubory
 
-Samostatná single-player hra s vlastními stvořeními (inspirace Pokémonem, bez oficiálních postav) je v `/single/`.
-Po nasazení webu ji otevři na `/single/`.
+- `index.html` — rozhraní stránky
+- `style.css` — responzivní vzhled
+- `app.js` — načítání videa a ovládání přehrávače
