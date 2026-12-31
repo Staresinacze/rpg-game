@@ -10,7 +10,7 @@
 <body>
   <main class="container">
     <h1>Můj přehrávač</h1>
-    <p class="subtitle">Vlastní MP3, MP4 a přímé streamy pro Android, PC i iPhone</p>
+    <p class="subtitle">Vlastní média a YouTube playlisty pro Android, PC i iPhone</p>
 
     <section id="startMenu" class="card">
       <h2>Jak chceš přehrát?</h2>
@@ -23,6 +23,10 @@
         <button id="chooseUrlBtn" class="menu-button" type="button">
           <strong>Přímý odkaz</strong>
           <span>Zadej odkaz na mediální soubor</span>
+        </button>
+        <button id="chooseYoutubeBtn" class="menu-button" type="button">
+          <strong>YouTube playlist</strong>
+          <span>Vlož odkazy a přehraj je v oficiálním přehrávači</span>
         </button>
       </div>
     </section>
@@ -46,6 +50,17 @@
       </div>
     </section>
 
+    <section id="youtubePanel" class="card hidden">
+      <h2>YouTube playlist</h2>
+      <label for="youtubeLinks">Odkazy na videa, jeden na řádek</label>
+      <textarea id="youtubeLinks" rows="5" autocomplete="off" spellcheck="false" placeholder="https://www.youtube.com/watch?v=...&#10;https://youtu.be/..."></textarea>
+      <div class="actions">
+        <button id="loadYoutubeBtn" type="button">Vytvořit a přehrát playlist</button>
+        <button id="backFromYoutubeBtn" class="secondary" type="button">Zpět do menu</button>
+      </div>
+      <p class="small">Přehrávání probíhá v oficiálním YouTube přehrávači.</p>
+    </section>
+
     <p id="status" class="status" role="status"></p>
 
     <section id="playerContainer" class="card player-card hidden">
@@ -55,6 +70,21 @@
         <button id="playBtn" class="secondary" type="button" disabled>Přehrát</button>
         <button id="pauseBtn" class="secondary" type="button" disabled>Pozastavit</button>
         <button id="backFromPlayerBtn" class="secondary" type="button">Zpět do menu</button>
+      </div>
+    </section>
+
+    <section id="youtubeContainer" class="card player-card hidden">
+      <h2>YouTube playlist</h2>
+      <ol id="youtubePlaylistList" class="playlist-list"></ol>
+      <div class="youtube-player-wrapper">
+        <div id="youtubePlayer"></div>
+      </div>
+      <p class="small">Na iPhone může pro přehrávání na pozadí být potřeba YouTube Premium.</p>
+      <div class="actions player-actions">
+        <button id="youtubePlayBtn" class="secondary" type="button" disabled>Přehrát</button>
+        <button id="youtubePauseBtn" class="secondary" type="button" disabled>Pozastavit</button>
+        <button id="youtubeNextBtn" class="secondary" type="button" disabled>Další</button>
+        <button id="youtubeBackBtn" class="secondary" type="button">Zpět do menu</button>
       </div>
     </section>
 
