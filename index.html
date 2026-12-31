@@ -4,38 +4,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0f172a">
-  <title>YouTube na pozadí</title>
+  <title>Můj přehrávač na pozadí</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="container">
-    <h1>YouTube na pozadí</h1>
-    <p class="subtitle">Jednoduchý přehrávač pro iPhone a iPad</p>
+    <h1>Můj přehrávač</h1>
+    <p class="subtitle">Vlastní MP3, MP4 a přímé streamy pro iPhone a iPad</p>
 
     <section class="card">
-      <h2>Vyber video</h2>
-      <label for="videoUrl">Odkaz na YouTube video</label>
-      <input id="videoUrl" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://www.youtube.com/watch?v=...">
+      <h2>Otevři médium</h2>
+      <label for="fileInput">Soubor z zařízení</label>
+      <input id="fileInput" type="file" accept="audio/*,video/*,.mp3,.m4a,.mp4,.wav,.ogg">
+      <label for="mediaUrl" class="second-label">nebo přímý odkaz na médium</label>
+      <input id="mediaUrl" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com/skladba.mp3">
       <div class="actions">
-        <button id="loadBtn">Načíst a přehrát</button>
+        <button id="loadUrlBtn">Načíst odkaz</button>
         <button id="playBtn" class="secondary" disabled>Přehrát</button>
         <button id="pauseBtn" class="secondary" disabled>Pozastavit</button>
       </div>
-      <p id="status" class="status" role="status">Zadej odkaz na video.</p>
+      <p id="status" class="status" role="status">Vyber soubor nebo zadej odkaz.</p>
     </section>
 
     <section id="playerContainer" class="card player-card hidden">
-      <div class="player-wrapper">
-        <div id="player"></div>
-      </div>
+      <audio id="audioPlayer" controls preload="metadata" class="hidden"></audio>
+      <video id="videoPlayer" controls playsinline preload="metadata" class="hidden"></video>
     </section>
 
     <section class="card">
       <h2>Přehrávání na pozadí</h2>
       <ol class="instructions">
-        <li>Načti video a spusť přehrávání.</li>
-        <li>Pak přepni do jiné aplikace nebo zamkni obrazovku.</li>
-        <li>Na iPhone a iPadu může YouTube vyžadovat Premium. Tato stránka nemůže omezení YouTube obejít.</li>
+        <li>Otevři vlastní soubor nebo zadej přímý odkaz na mediální soubor.</li>
+        <li>Spusť přehrávání a pak přepni do jiné aplikace nebo zamkni obrazovku.</li>
+        <li>Pro nejspolehlivější přehrávání na pozadí použij audio soubory. U videí může iOS přehrávání zastavit.</li>
       </ol>
     </section>
   </main>
