@@ -116,7 +116,11 @@ function openMedia(source, title, isVideo) {
   currentTitle = title || 'Přehrávané médium';
   activePlayer.src = source;
   activePlayer.classList.remove('hidden');
+  $('startMenu').classList.add('hidden');
+  $('filePanel').classList.add('hidden');
+  $('urlPanel').classList.add('hidden');
   $('playerContainer').classList.remove('hidden');
+  $('instructionsCard').classList.remove('hidden');
   $('playBtn').disabled = false;
   $('pauseBtn').disabled = true;
   activePlayer.load();
@@ -125,9 +129,38 @@ function openMedia(source, title, isVideo) {
   playActive();
 }
 
+function showStartMenu() {
+  if (activePlayer) activePlayer.pause();
+  $('filePanel').classList.add('hidden');
+  $('urlPanel').classList.add('hidden');
+  $('playerContainer').classList.add('hidden');
+  $('instructionsCard').classList.add('hidden');
+  $('startMenu').classList.remove('hidden');
+  $('fileInput').value = '';
+  setStatus('');
+}
+
 attachPlayerEvents($('audioPlayer'));
 attachPlayerEvents($('videoPlayer'));
 setupMediaSession();
+
+$('chooseFileBtn').addEventListener('click', () => {
+  $('startMenu').classList.add('hidden');
+  $('urlPanel').classList.add('hidden');
+  $('filePanel').classList.remove('hidden');
+  $('fileInput').click();
+});
+
+$('chooseUrlBtn').addEventListener('click', () => {
+  $('startMenu').classList.add('hidden');
+  $('filePanel').classList.add('hidden');
+  $('urlPanel').classList.remove('hidden');
+  $('mediaUrl').focus();
+});
+
+$('backFromFileBtn').addEventListener('click', showStartMenu);
+$('backFromUrlBtn').addEventListener('click', showStartMenu);
+$('backFromPlayerBtn').addEventListener('click', showStartMenu);
 
 $('fileInput').addEventListener('change', event => {
   const file = event.target.files && event.target.files[0];

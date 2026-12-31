@@ -10,31 +10,57 @@
 <body>
   <main class="container">
     <h1>Můj přehrávač</h1>
-    <p class="subtitle">Vlastní MP3, MP4 a přímé streamy pro iPhone a iPad</p>
+    <p class="subtitle">Vlastní MP3, MP4 a přímé streamy pro Android, PC i iPhone</p>
 
-    <section class="card">
-      <h2>Otevři médium</h2>
-      <label for="fileInput">Soubor z zařízení</label>
+    <section id="startMenu" class="card">
+      <h2>Jak chceš přehrát?</h2>
+      <p class="small">Vyber zdroj média. Stránka funguje v prohlížeči na všech zařízeních.</p>
+      <div class="menu-grid">
+        <button id="chooseFileBtn" class="menu-button" type="button">
+          <strong>Vlastní soubor</strong>
+          <span>Vyber MP3, MP4 nebo jiné médium z zařízení</span>
+        </button>
+        <button id="chooseUrlBtn" class="menu-button" type="button">
+          <strong>Přímý odkaz</strong>
+          <span>Zadej odkaz na mediální soubor</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="filePanel" class="card hidden">
+      <h2>Vlastní soubor</h2>
+      <label for="fileInput">Vyber soubor z zařízení</label>
       <input id="fileInput" type="file" accept="audio/*,video/*,.mp3,.m4a,.mp4,.wav,.ogg">
-      <label for="mediaUrl" class="second-label">nebo přímý odkaz na médium</label>
+      <div class="actions">
+        <button id="backFromFileBtn" class="secondary" type="button">Zpět do menu</button>
+      </div>
+    </section>
+
+    <section id="urlPanel" class="card hidden">
+      <h2>Přímý odkaz</h2>
+      <label for="mediaUrl">Odkaz na mediální soubor</label>
       <input id="mediaUrl" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com/skladba.mp3">
       <div class="actions">
-        <button id="loadUrlBtn">Načíst odkaz</button>
-        <button id="playBtn" class="secondary" disabled>Přehrát</button>
-        <button id="pauseBtn" class="secondary" disabled>Pozastavit</button>
+        <button id="loadUrlBtn" type="button">Načíst a přehrát</button>
+        <button id="backFromUrlBtn" class="secondary" type="button">Zpět do menu</button>
       </div>
-      <p id="status" class="status" role="status">Vyber soubor nebo zadej odkaz.</p>
     </section>
+
+    <p id="status" class="status" role="status"></p>
 
     <section id="playerContainer" class="card player-card hidden">
       <audio id="audioPlayer" controls preload="metadata" class="hidden"></audio>
       <video id="videoPlayer" controls playsinline preload="metadata" class="hidden"></video>
+      <div class="actions player-actions">
+        <button id="playBtn" class="secondary" type="button" disabled>Přehrát</button>
+        <button id="pauseBtn" class="secondary" type="button" disabled>Pozastavit</button>
+        <button id="backFromPlayerBtn" class="secondary" type="button">Zpět do menu</button>
+      </div>
     </section>
 
-    <section class="card">
+    <section id="instructionsCard" class="card hidden">
       <h2>Přehrávání na pozadí</h2>
       <ol class="instructions">
-        <li>Otevři vlastní soubor nebo zadej přímý odkaz na mediální soubor.</li>
         <li>Spusť přehrávání a pak přepni do jiné aplikace nebo zamkni obrazovku.</li>
         <li>Pro nejspolehlivější přehrávání na pozadí použij audio soubory. U videí může iOS přehrávání zastavit.</li>
       </ol>
